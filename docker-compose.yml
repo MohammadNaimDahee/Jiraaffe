@@ -1,0 +1,18 @@
+services:
+  jira-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: my-jira-dashboard
+    ports:
+      - "9999:9999"
+    volumes:
+      # Mount source for live hot-reload — any file change reflects immediately
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./index.html:/app/index.html
+      - ./vite.config.js:/app/vite.config.js
+      # Do NOT mount node_modules — use the container's own copy
+    environment:
+      - NODE_ENV=development
+    restart: always
